@@ -1,0 +1,161 @@
+/* Ianthe — keep these tokens in sync with ShelfAppearance.swift. */
+[data-theme=iris], [data-swatch=iris] {
+  --header:#cbcdfe; --mist:#f9dff1; --paper:#f7f5ff; --card:#fffcff;
+  --ink:#31205d; --accent:#6034c8; --on-accent:#ffffff; --low:#ac2057;
+  --sample-1:#7443c9; --sample-2:#dac6ff; --sample-3:#ffb68d; --sample-4:#9eb6ff;
+  --wide:url("studio-iris-wide.webp"); --portrait:url("studio-iris-portrait.webp");
+}
+[data-theme=cherry], [data-swatch=cherry] {
+  --header:#ffa9ce; --mist:#ffdfcc; --paper:#fff7e9; --card:#fffcf5;
+  --ink:#69132d; --accent:#b60932; --on-accent:#fff8ea; --low:#ad0c29;
+  --sample-1:#bd092f; --sample-2:#ff99c4; --sample-3:#ffdd64; --sample-4:#ffc7a3;
+  --wide:url("studio-cherry-wide.webp"); --portrait:url("studio-cherry-portrait.webp");
+}
+:root:not([data-theme]), [data-theme=riviera], [data-swatch=riviera] {
+  --header:#9dd3fc; --mist:#e2f4ff; --paper:#fffcf1; --card:#fffffb;
+  --ink:#103577; --accent:#124bb2; --on-accent:#ffffff; --low:#b32325;
+  --sample-1:#154fbb; --sample-2:#97d6ff; --sample-3:#ffdb56; --sample-4:#ffba7c;
+  --wide:url("studio-riviera-wide.webp"); --portrait:url("studio-riviera-portrait.webp");
+}
+[data-theme=velvet], [data-swatch=velvet] {
+  --header:#3a0e2c; --mist:#771c41; --paper:#260c23; --card:#421931;
+  --ink:#ffe6ce; --accent:#ffb26b; --on-accent:#42102b; --low:#ffa39d;
+  --sample-1:#682149; --sample-2:#cb3963; --sample-3:#ff954c; --sample-4:#ffce80;
+  --wide:url("studio-velvet-wide.webp"); --portrait:url("studio-velvet-portrait.webp");
+}
+:root {
+  color-scheme:light;
+  --hairline:color-mix(in srgb,var(--ink) 16%,transparent);
+  --glass:color-mix(in srgb,var(--card) 46%,transparent);
+  --glow:color-mix(in srgb,var(--card) 78%,transparent);
+  --shadow:color-mix(in srgb,var(--ink) 10%,transparent);
+  --rim:#ffffffa8;
+  --serif:"Iowan Old Style","Baskerville",Georgia,"Times New Roman","Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  font-family:var(--sans);
+}
+:root[data-theme=velvet] {
+  color-scheme:dark;
+  --glass:rgb(62 19 47 / .58);
+  --rim:#ffdebd54;
+  --shadow:#18051542;
+}
+body {margin:0; color:var(--ink)}
+body:not(.home) {
+  min-height:100svh;
+  background:radial-gradient(ellipse 62vw 66vh at 90% 8%,color-mix(in srgb,var(--mist) 78%,transparent),transparent),
+    linear-gradient(162deg,var(--header) -35%,var(--paper) 65%) fixed;
+}
+header {position:relative; z-index:4; padding-top:clamp(16px,3vh,32px)}
+nav, .shelf-lens, #site-themes {
+  background:var(--glass);
+  border:1px solid var(--rim);
+  box-shadow:inset 0 1px 2px var(--rim),inset 0 -1px 2px var(--hairline),0 8px 32px var(--shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+nav {
+  display:flex; position:relative; align-items:center; gap:clamp(2px,1.2vw,22px);
+  border-radius:99px; padding:8px clamp(10px,1.3vw,21px);
+  font:500 15px/1.25 var(--sans); color:var(--ink); white-space:nowrap;
+}
+nav a, .palette-toggle, nav .language-menu {
+  color:inherit; text-decoration:none; border-radius:99px; padding:10px clamp(7px,1vw,16px);
+  display:inline-flex; align-items:center; justify-content:center;
+}
+nav .brand {
+  margin-right:auto; padding-block:3px 6px;
+  font:600 33px/1.15 var(--serif); letter-spacing:-.054em;
+}
+nav .language-menu {
+  font:inherit; font-size:14px; cursor:pointer; appearance:none;
+  border:1px solid var(--hairline); line-height:1.3;
+  background:linear-gradient(45deg,transparent 49%,currentColor 50% 68%,transparent 69%) right 18px center/6px 6px no-repeat,
+    linear-gradient(-45deg,transparent 49%,currentColor 50% 68%,transparent 69%) right 13px center/6px 6px no-repeat;
+  padding:9px 34px 9px 14px;
+}
+nav .language-menu option {color:var(--ink);background:var(--card)}
+.palette {display:flex;align-items:center}
+.palette-toggle {display:none;background:none;border:none;cursor:pointer}
+#site-themes {
+  display:flex; align-items:center; gap:1px; padding-inline:8px 0;
+  background:none; box-shadow:none; border:0; border-left:1px solid var(--hairline);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+[data-swatch] {position:relative; display:grid; place-items:center; width:36px; height:36px; cursor:pointer}
+[data-swatch] input, .palette-toggle::before {
+  appearance:none; display:block; width:22px; height:22px; margin:0; cursor:pointer;
+  border:1px solid #fff9; border-radius:50%;
+  background:radial-gradient(ellipse 65% 55% at 30% 14%,#ffffffbd,transparent 85%),
+    linear-gradient(140deg,var(--sample-2) 22%,var(--sample-1) 64%,var(--sample-3) 98%);
+  box-shadow:0 1px 3px #210e421f,inset 0 -2px 5px #40113c27;
+}
+[data-swatch] input:checked {outline:1.6px solid var(--ink);outline-offset:3px}
+[data-swatch] span {
+  position:absolute; top:calc(100% + 14px); left:50%; transform:translateX(-50%);
+  pointer-events:none; font:550 13px/1.3 var(--sans); color:var(--ink);
+  background:var(--card); border-radius:12px; padding:8px 12px;
+  box-shadow:0 6px 18px #23112922; opacity:0;
+}
+[data-swatch]:focus-within input:focus-visible {outline:2px dashed var(--ink); outline-offset:5px}
+[data-swatch]:has(:focus-visible) span {opacity:1}
+:where(a,button,select):focus-visible {outline:2px solid var(--ink); outline-offset:3px}
+nav a:focus-visible,nav .language-menu:focus-visible {background-color:var(--glow)}
+@media(hover:hover) and (pointer:fine) {
+  nav a:hover,.language-menu:hover,.palette-toggle:hover {
+    background-color:var(--glow); color:var(--ink); box-shadow:inset 0 1px 2px var(--rim),0 3px 10px var(--shadow)
+  }
+  [data-swatch]:hover span {opacity:1}
+  [data-swatch]:hover input {transform:scale(1.1)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  nav a,.language-menu,.palette-toggle,[data-swatch] span,[data-swatch] input,.cta,.contact {transition:background-color .16s,box-shadow .16s,opacity .16s,transform .16s}
+}
+@media(max-width:720px) {
+  header {padding-top:14px}
+  nav {gap:2px; padding:6px 9px; font-size:14px}
+  nav .brand {font-size:27px}
+  nav a {padding-inline:7px}
+  .palette {position:static}
+  .palette-toggle {display:inline-grid; place-items:center; padding:0; width:38px; height:40px}
+  .palette-toggle::before {content:'';width:23px;height:23px}
+  #site-themes {
+    display:none; position:absolute; right:0; top:calc(100% + 10px);
+    flex-direction:column; gap:0; align-items:stretch; padding:6px;
+    border-radius:22px; background:var(--card); border:1px solid var(--rim);
+    box-shadow:0 10px 36px #1a0d2933; min-width:176px;
+  }
+  .palette-toggle[aria-expanded=true] + #site-themes {display:flex}
+  [data-swatch] {display:flex; gap:14px; padding-inline:14px; width:auto; height:48px; border-radius:16px}
+  [data-swatch]:has(:checked) {background:color-mix(in srgb,currentColor 7%,transparent)}
+  [data-swatch] span {position:static;transform:none;opacity:1;padding:0;box-shadow:none;font-size:15px;background:none;color:inherit}
+  nav .language-menu {font-size:13px}
+}
+@media(max-width:480px) {
+  nav {font-size:clamp(11px,3.25vw,14px);gap:0;padding:4px 7px}
+  nav a {padding:12px clamp(4px,1.3vw,6px)}
+  nav .brand {font-size:clamp(21px,6.2vw,27px)}
+  nav .language-menu {font-size:inherit; padding:9px 22px 9px 9px;background-position:right 12px center,right 7px center}
+  .palette-toggle {width:clamp(32px,9.8vw,42px)}
+  .palette-toggle::before {width:20px;height:20px}
+}
+@media(forced-colors:active) {
+  nav .language-menu {appearance:auto;background:none;padding-inline:8px}
+  [data-swatch] input {appearance:auto}
+  .palette-toggle::before {content:'◉'}
+}
+@supports not (backdrop-filter:blur(2px)) {
+  nav,.shelf-lens {background:var(--glow)}
+}
+
+/* Let taps anywhere in the swatch row go directly to its native radio control. */
+[data-swatch] input::after {content:"";position:absolute;inset:0}
+@media(max-width:370px) {
+  nav {padding-inline:5px;font-size:11px}
+  nav a {padding-inline:3px}
+  nav .brand {font-size:20px}
+  nav .language-menu {padding-inline:6px 18px;background-position:right 10px center,right 5px center}
+  .palette-toggle {width:30px}
+}
